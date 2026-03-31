@@ -1,14 +1,12 @@
-CC=g++
-CPPFLAGS=-g -Wall -Werror -Wextra -std=c++98
+CXX=c++
+CXXFLAGS=-g -Wall -Werror -Wextra -std=c++98
 NAME=btc
 SRC=BitcoinExchange.cpp \
-	Database.cpp \
 	main.cpp
 OBJ=$(SRC:.cpp=.o)
 
-$(NAME): $(OBJ)
-	$(CC) $(CPPFLAGS) $(OBJ) -o $(NAME)
-
+$(NAME): $(OBJ) BitcoinExchange.hpp
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 all: $(NAME)
 

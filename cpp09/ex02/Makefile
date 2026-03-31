@@ -1,11 +1,12 @@
-CC=g++
-CPPFLAGS=-g -Wall -Werror -Wextra -std=c++98
-NAME=pmerge
-SRC=main.cpp
+CXX=c++
+CXXFLAGS=-g -Wall -Werror -Wextra -std=c++98
+NAME=PmergeMe
+SRC=main.cpp \
+	PmergeMe.cpp
 OBJ=$(SRC:.cpp=.o)
 
-$(NAME): $(OBJ)
-	$(CC) $(CPPFLAGS) $(OBJ) -o $(NAME)
+$(NAME): $(OBJ) PmergeMe.hpp
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 all: $(NAME)
 

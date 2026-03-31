@@ -1,11 +1,12 @@
-CC=g++
-CPPFLAGS=-g -Wall -Werror -Wextra -std=c++98
-NAME=rpn
-SRC=main.cpp
+CXX=c++
+CXXFLAGS=-g -Wall -Werror -Wextra -std=c++98
+NAME=RPN
+SRC=main.cpp \
+	RPN.cpp
 OBJ=$(SRC:.cpp=.o)
 
-$(NAME): $(OBJ)
-	$(CC) $(CPPFLAGS) $(OBJ) -o $(NAME)
+$(NAME): $(OBJ) RPN.hpp
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 all: $(NAME)
 

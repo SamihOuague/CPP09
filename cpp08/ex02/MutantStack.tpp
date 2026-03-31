@@ -22,7 +22,7 @@ MutantStack<T>& MutantStack<T>::operator=(MutantStack<T> const &instance)
 	std::cout << "MutantStack: Assignation overload called." << std::endl;
 	if (this == &instance)
 		return (*this);
-	(*this).c = instance.c;
+	std::stack<int>::operator=(instance);
 	return (*this);
 }
 

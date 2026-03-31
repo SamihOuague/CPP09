@@ -1,47 +1,13 @@
-#include <stack>
-#include <iostream>
+#include "RPN.hpp"
 
-int main()
+int main(int argc, char **argv)
 {
-    std::stack<int> s;
-    std::string     str("1 2 * 2 / 2 * 2 4 - +");
-    char    op;
-    int     res = 0;
-
-    
-    (void)op;
-    (void)res;
-
-    for (std::string::iterator it = str.begin(); it != str.end(); ++it)
+    if (argc != 2)
     {
-        if (*it == ' ')
-            continue;
-        if (!std::isdigit(*it) && !s.empty())
-        {
-            op = *it;
-            res = s.top();
-            s.pop();
-            switch(op) {
-                case '+':
-                    res += s.top();
-                    break;
-                case '-':
-                    res = s.top() - res;
-                    break;
-                case '*':
-                    res *= s.top();
-                    break;
-                case '/':
-                    res /= s.top();
-                    break;
-            }
-            s.pop();
-            s.push(res);
-        }
-        else
-            s.push((int)((*it) - 48));
+        std::cerr << "usage : ./RPN '2 3 -'" << std::endl;
+        return (-1);
     }
-    
-    std::cout << s.top() << std::endl;
+
+    rpn(argv[1]);
     return (0);
 }

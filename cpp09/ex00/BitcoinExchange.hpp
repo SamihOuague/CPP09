@@ -12,8 +12,23 @@
 
 #ifndef BITCOINEXCHANGE_HPP
 # define BITCOINEXCHANGE_HPP
-# include "Database.hpp"
 # include <string>
+# include <map>
+# include <iostream>
+# include <fstream>
+# include <cstdlib>
+
+class	Database: public std::map<std::string, float> 
+{
+	public:
+		Database(void);
+		Database(std::string const &);
+		Database(Database const &);
+		Database &	operator=(Database const &);
+		float	getValue(std::string &, float);
+		
+		~Database();
+};
 
 class	BitcoinExchange
 {
